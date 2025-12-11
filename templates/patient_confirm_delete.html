@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Patient - Dental Clinic Log{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="confirmation-box">
+        <div class="confirmation-icon warning">⚠️</div>
+        <h1>Delete Patient</h1>
+        <p class="confirmation-message">
+            Are you sure you want to delete the patient record for <strong>{{ patient.full_name }}</strong>?
+        </p>
+        <p class="confirmation-warning">
+            This action cannot be undone. All patient data including visit history will be permanently deleted.
+        </p>
+
+        <div class="patient-summary">
+            <div class="summary-item">
+                <span class="label">Name:</span>
+                <span class="value">{{ patient.full_name }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="label">Email:</span>
+                <span class="value">{{ patient.email|default:"—" }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="label">Phone:</span>
+                <span class="value">{{ patient.phone }}</span>
+            </div>
+            <div class="summary-item">
+                <span class="label">Registered:</span>
+                <span class="value">{{ patient.created_at|date:"M d, Y" }}</span>
+            </div>
+        </div>
+
+        <form method="POST" class="confirmation-form">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">Yes, Delete Patient</button>
+                <a href="{% url 'patient_list' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

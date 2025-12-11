@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Patients - Dental Clinic Log{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Patient List</h1>
+        <a href="{% url 'patient_create' %}" class="btn btn-primary">+ Add New Patient</a>
+    </div>
+
+    {% if patients %}
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Gender</th>
+                        <th>Date of Birth</th>
+                        <th>Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                        <tr>
+                            <td class="patient-name">{{ patient.full_name }}</td>
+                            <td>{{ patient.email|default:"—" }}</td>
+                            <td>{{ patient.phone }}</td>
+                            <td>
+                                {% if patient.gender == 'M' %}
+                                    Male
+                                {% elif patient.gender == 'F' %}
+                                    Female
+                                {% else %}
+                                    {{ patient.gender|default:"—" }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if patient.date_of_birth %}
+                                    {{ patient.date_of_birth|date:"M d, Y" }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td class="date-cell">{{ patient.created_at|date:"M d, Y" }}</td>
+                            <td class="action-buttons">
+                                <a href="{% url 'patient_update' patient.pk %}" class="btn btn-sm btn-secondary">Edit</a>
+                                <a href="{% url 'patient_delete' patient.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h2>No Patients Yet</h2>
+            <p>Get started by adding your first patient to the system</p>
+            <a href="{% url 'patient_create' %}" class="btn btn-primary">Add First Patient</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
