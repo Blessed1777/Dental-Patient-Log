@@ -26,7 +26,8 @@ SECRET_KEY = 'django-insecure-kj@fm-f57n(6#)cr*96#2wag$-ez374&=rfz-#1se!*ejwla@l
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["dental-patient-log.vercel.app"]
+
 
 
 # Application definition
